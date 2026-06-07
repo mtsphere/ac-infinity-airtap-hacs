@@ -93,6 +93,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     or discovery.address in self._discovered_devices
                 ):
                     continue
+                if MANUFACTURER_ID not in discovery.advertisement.manufacturer_data:
+                    continue
                 self._discovered_devices[discovery.address] = discovery
 
         if not self._discovered_devices:
