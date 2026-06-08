@@ -1,13 +1,391 @@
 {
   "config": {
+    "abort": {
+      "already_configured": "Device is already configured",
+      "not_initialized": "Service not initialized. Please try again.",
+      "no_devices": "No devices found. Add devices via the AC Infinity mobile app and try again."
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
     "step": {
-      "confirm": {
-        "description": "[%key:common::config_flow::description::confirm_setup%]"
+      "user": {
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "polling_interval": "Polling Interval (Seconds)"
+        }
+      },
+      "enable_entities": {
+        "title": "{controller} ({device_code})",
+        "description": "Enable/Disable entity types for each device.",
+        "data": {
+          "controller": "{controller} (Controller)",
+          "sensors": "Sensors",
+          "port_1": "{port_1} (Port 1)",
+          "port_2": "{port_2} (Port 2)",
+          "port_3": "{port_3} (Port 3)",
+          "port_4": "{port_4} (Port 4)",
+          "port_5": "{port_5} (Port 5)",
+          "port_6": "{port_6} (Port 6)",
+          "port_7": "{port_7} (Port 7)",
+          "port_8": "{port_8} (Port 8)"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "AC Infinity Configuration",
+        "menu_options": {
+          "general_config": "General Configuration",
+          "controller_select": "Enable / Disable Entities"
+        }
+      },
+      "general_config": {
+        "title": "General Configuration",
+        "data": {
+          "polling_interval": "Polling Interval (Seconds)",
+          "update_password": "Update Password",
+          "number_display_type": "Number Display Type"
+        },
+        "data_description": {
+          "update_password": "Leave blank to keep current password."
+        }
+      },
+      "controller_select": {
+        "title": "Enable / Disable Entities",
+        "data": {
+          "device_id": "Select Controller"
+        }
+      },
+      "entity_settings": {
+        "title": "{device_name} ({device_code})",
+        "description": "Enable/Disable entity types for each device.",
+        "data": {
+          "controller": "{controller} (Controller)",
+          "sensors": "Sensors",
+          "port_1": "{port_1} (Port 1)",
+          "port_2": "{port_2} (Port 2)",
+          "port_3": "{port_3} (Port 3)",
+          "port_4": "{port_4} (Port 4)",
+          "port_5": "{port_5} (Port 5)",
+          "port_6": "{port_6} (Port 6)",
+          "port_7": "{port_7} (Port 7)",
+          "port_8": "{port_8} (Port 8)"
+        }
       }
     },
-    "abort": {
-      "single_instance_allowed": "[%key:common::config_flow::abort::single_instance_allowed%]",
-      "no_devices_found": "[%key:common::config_flow::abort::no_devices_found%]"
+    "error": {
+      "invalid_polling_interval": "Polling interval cannot be less than 5 seconds",
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "controller_online": {
+        "name": "Status"
+      },
+      "port_online": {
+        "name": "Status"
+      },
+      "port_state": {
+        "name": "State"
+      },
+      "water_sensor": {
+        "name": "Water Sensor"
+      }
+    },
+    "number": {
+      "on_power": {
+        "name": "On Power"
+      },
+      "off_power": {
+        "name": "Off Power"
+      },
+      "timer_mode_minutes_to_on": {
+        "name": "Timer Minutes to On"
+      },
+      "timer_mode_minutes_to_off": {
+        "name": "Timer Minutes to Off"
+      },
+      "cycle_mode_minutes_on": {
+        "name": "Cycle Minutes On"
+      },
+      "cycle_mode_minutes_off": {
+        "name": "Cycle Minutes Off"
+      },
+      "vpd_mode_low_trigger": {
+        "name": "VPD Low Trigger"
+      },
+      "vpd_mode_high_trigger": {
+        "name": "VPD High Trigger"
+      },
+      "target_vpd": {
+        "name": "Target VPD"
+      },
+      "auto_mode_humidity_low_trigger": {
+        "name": "Humidity Low Trigger"
+      },
+      "auto_mode_humidity_high_trigger": {
+        "name": "Humidity High Trigger"
+      },
+      "target_humidity": {
+        "name": "Target Humidity"
+      },
+      "auto_mode_temp_low_trigger": {
+        "name": "Temperature Low Trigger"
+      },
+      "auto_mode_temp_high_trigger": {
+        "name": "Temperature High Trigger"
+      },
+      "target_temp": {
+        "name": "Target Temperature"
+      },
+      "temperature_calibration": {
+        "name": "Temperature Calibration"
+      },
+      "humidity_calibration": {
+        "name": "Humidity Calibration"
+      },
+      "vpd_leaf_temperature_offset" : {
+        "name": "VPD Leaf Temperature Offset"
+      },
+      "dynamic_transition_temp": {
+        "name": "Transition Temperature"
+      },
+      "dynamic_transition_humidity": {
+        "name": "Transition Humidity"
+      },
+      "dynamic_transition_vpd": {
+        "name": "Transition VPD"
+      },
+      "dynamic_buffer_temp": {
+        "name": "Buffer Temperature"
+      },
+      "dynamic_buffer_humidity": {
+        "name": "Buffer Humidity"
+      },
+      "dynamic_buffer_vpd": {
+        "name": "Buffer VPD"
+      },
+      "sunrise_timer_minutes": {
+        "name": "Sunrise/Sunset Minutes"
+      }
+    },
+    "select": {
+      "active_mode": {
+        "name": "Active Mode"
+      },
+      "device_load_type": {
+        "name": "Device Type"
+      },
+      "dynamic_response_type": {
+        "name": "Dynamic Response"
+      },
+      "outside_climate_temperature": {
+        "name": "Outside Temperature"
+      },
+      "outside_climate_humidity": {
+        "name": "Outside Humidity"
+      },
+      "auto_settings_mode": {
+        "name": "Auto Settings Mode"
+      },
+      "vpd_settings_mode": {
+        "name": "VPD Settings Mode"
+      }
+    },
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "vapor_pressure_deficit": {
+        "name": "VPD"
+      },
+      "probe_temperature": {
+        "name": "Tent Temperature"
+      },
+      "probe_humidity": {
+        "name": "Tent Humidity"
+      },
+      "probe_vapor_pressure_deficit": {
+        "name": "Tent VPD"
+      },
+      "controller_temperature": {
+        "name": "Built-in Temperature"
+      },
+      "controller_humidity": {
+        "name": "Built-in Humidity"
+      },
+      "controller_vapor_pressure_deficit": {
+        "name": "Built-in VPD"
+      },
+      "co2_sensor": {
+        "name": "CO2"
+      },
+      "light_sensor": {
+        "name": "Light Level"
+      },
+      "soil_sensor": {
+        "name": "Soil Moisture"
+      },
+      "water_temperature": {
+        "name": "Water Temperature"
+      },
+      "ph_sensor": {
+        "name": "pH"
+      },
+      "ec_sensor": {
+        "name": "EC"
+      },
+      "tds_sensor": {
+        "name": "TDS"
+      },
+      "current_power": {
+        "name": "Current Power"
+      },
+      "remaining_time": {
+        "name": "Remaining Time"
+      },
+      "next_state_change": {
+        "name": "Next State Change"
+      },
+      "target_temperature": {
+        "name": "Target Temperature"
+      },
+      "temperature_high_trigger": {
+        "name": "Temperature High Trigger"
+      },
+      "temperature_low_trigger": {
+        "name": "Temperature Low Trigger"
+      },
+      "target_humidity": {
+        "name": "Target Humidity"
+      },
+      "humidity_high_trigger": {
+        "name": "Humidity High Trigger"
+      },
+      "humidity_low_trigger": {
+        "name": "Humidity Low Trigger"
+      },
+      "target_vpd": {
+        "name": "Target VPD"
+      },
+      "vpd_high_trigger": {
+        "name": "VPD High Trigger"
+      },
+      "vpd_low_trigger": {
+        "name": "VPD Low Trigger"
+      },
+      "timer_to_on_minutes": {
+        "name": "Timer to On (Minutes)"
+      },
+      "timer_to_off_minutes": {
+        "name": "Timer to Off (Minutes)"
+      },
+      "cycle_on_minutes": {
+        "name": "Cycle On (Minutes)"
+      },
+      "cycle_off_minutes": {
+        "name": "Cycle Off (Minutes)"
+      },
+      "schedule_start_time": {
+        "name": "Schedule Start Time"
+      },
+      "schedule_end_time": {
+        "name": "Schedule End Time"
+      },
+      "automation_temperature": {
+        "name": "Automation Temperature"
+      },
+      "automation_humidity": {
+        "name": "Automation Humidity"
+      },
+      "automation_vpd": {
+        "name": "Automation VPD"
+      },
+      "temperature_trend": {
+        "name": "Temperature Trend"
+      },
+      "humidity_trend": {
+        "name": "Humidity Trend"
+      },
+      "on_speed": {
+        "name": "On Speed"
+      },
+      "off_speed": {
+        "name": "Off Speed"
+      },
+      "port_number": {
+        "name": "Port Number"
+      },
+      "port_status": {
+        "name": "Port Status"
+      },
+      "connected_device_type": {
+        "name": "Connected Device Type"
+      },
+      "device_load_type_id": {
+        "name": "Device Load Type ID"
+      },
+      "sub_device_id": {
+        "name": "Sub-Device ID"
+      }
+    },
+    "switch": {
+      "vpd_mode_low_enabled": {
+        "name": "VPD Low Trigger Enabled"
+      },
+      "vpd_mode_high_enabled": {
+        "name": "VPD High Trigger Enabled"
+      },
+      "target_vpd_enabled": {
+        "name": "Target VPD Enabled"
+      },
+      "auto_mode_humidity_low_enabled": {
+        "name": "Humidity Low Trigger Enabled"
+      },
+      "auto_mode_humidity_high_enabled": {
+        "name": "Humidity High Trigger Enabled"
+      },
+      "auto_mode_temp_low_enabled": {
+        "name": "Temperature Low Trigger Enabled"
+      },
+      "auto_mode_temp_high_enabled": {
+        "name": "Temperature High Trigger Enabled"
+      },
+      "target_temp_enabled": {
+        "name": "Target Temperature Enabled"
+      },
+      "target_humidity_enabled": {
+        "name": "Target Humidity Enabled"
+      },
+      "schedule_mode_on_time_enabled": {
+        "name": "Scheduled On-Time Enabled"
+      },
+      "schedule_mode_off_time_enabled": {
+        "name": "Scheduled Off-Time Enabled"
+      },
+      "sunrise_timer_enabled": {
+        "name": "Sunrise/Sunset Enabled"
+      }
+    },
+    "time": {
+      "schedule_mode_on_time": {
+        "name": "Scheduled On-Time"
+      },
+      "schedule_mode_off_time": {
+        "name": "Scheduled Off-Time"
+      }
     }
   }
 }
