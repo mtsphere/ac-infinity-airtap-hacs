@@ -102,10 +102,15 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         devices = {}
         for service_info in self._discovered_devices.values():
+            if MANUFACTURER_ID not in service_info.advertisement.manufacturer_data:
+                continue
             device = parse_manufacturer_data(
                 service_info.advertisement.manufacturer_data[MANUFACTURER_ID]
             )
             devices[service_info.address] = f"{device.name} ({service_info.address})"
+
+        if not devices:
+            return self.async_abort(reason="no_devices_found")
 
         data_schema = vol.Schema(
             {
