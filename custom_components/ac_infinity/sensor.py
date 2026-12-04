@@ -7,14 +7,13 @@ from homeassistant.components.sensor import (SensorDeviceClass, SensorEntity,
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE, UnitOfPressure, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import slugify
 
-from .const import DEVICE_MODEL, DOMAIN, FAMILY_E_MODELS, MANUFACTURER
+from .const import DOMAIN, FAMILY_E_MODELS
 from .coordinator import ACInfinityDataUpdateCoordinator
 from .device import ACInfinityDevice
+from .entity import build_device_info
 from .models import ACInfinityData
 
 
@@ -49,13 +48,7 @@ class ACInfinitySensor(
         self._device = device
         self._name = name
         self._attr_unique_id = f"{self._device.address}_{slugify(name)}"
-        self._attr_device_info = DeviceInfo(
-            name=device.name,
-            model=DEVICE_MODEL[device.state.type],
-            manufacturer=MANUFACTURER,
-            sw_version=device.state.version,
-            connections={(dr.CONNECTION_BLUETOOTH, device.address)},
-        )
+        self._attr_device_info = build_device_info(device)
 
     @callback
     def _update_attrs(self) -> None:

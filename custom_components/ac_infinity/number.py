@@ -8,17 +8,16 @@ from homeassistant.components.number import NumberDeviceClass, NumberEntity
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers import device_registry as dr
-from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import slugify
 from homeassistant.util.percentage import (percentage_to_ranged_value,
                                            ranged_value_to_percentage)
 
-from .const import DEVICE_MODEL, DOMAIN, MANUFACTURER
+from .const import DOMAIN
 from .coordinator import (ACInfinityDataUpdateCoordinator,
                           ActiveBluetoothCoordinatorEntity)
 from .device import ACInfinityDevice
+from .entity import build_device_info
 from .fan import SPEED_RANGE
 from .models import ACInfinityData
 
@@ -73,13 +72,7 @@ class ACInfinityNumber(
         self._device = device
         self._attr_name = name
         self._attr_unique_id = f"{self._device.address}_number_{slugify(name)}"
-        self._attr_device_info = DeviceInfo(
-            name=device.name,
-            model=DEVICE_MODEL[device.state.type],
-            manufacturer=MANUFACTURER,
-            sw_version=device.state.version,
-            connections={(dr.CONNECTION_BLUETOOTH, device.address)},
-        )
+        self._attr_device_info = build_device_info(device)
 
     @callback
     def _update_attrs(self) -> None:
